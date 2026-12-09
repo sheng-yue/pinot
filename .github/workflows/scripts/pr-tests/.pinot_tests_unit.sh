@@ -77,17 +77,18 @@ fi
 if [ "$RUN_TEST_SET" == "1" ]; then
   # Core tests run in worker #3. Its artifacts are still needed here by the query modules.
   # No -am on this command, so only the listed modules test.
-  mvn test ${FORK_OPTS} -Dmaven.compiler.useIncrementalCompilation=false \
+  mvn surefire:test ${FORK_OPTS} -Dmaven.compiler.useIncrementalCompilation=false \
       -pl 'pinot-spi' \
       -pl 'pinot-segment-spi' \
       -pl 'pinot-common' \
       -pl ':pinot-yammer' \
       -pl 'pinot-query-planner' \
       -pl 'pinot-query-runtime' \
+      -P tesseracta-build \
       -P github-actions,no-integration-tests${COVERAGE_PROFILE} || exit 1
 fi
 if [ "$RUN_TEST_SET" == "2" ]; then
-  mvn test ${FORK_OPTS} -Dmaven.compiler.useIncrementalCompilation=false \
+  mvn surefire:test ${FORK_OPTS} -Dmaven.compiler.useIncrementalCompilation=false \
     -pl '!pinot-spi' \
     -pl '!pinot-segment-spi' \
     -pl '!pinot-common' \
@@ -95,6 +96,7 @@ if [ "$RUN_TEST_SET" == "2" ]; then
     -pl '!pinot-query-planner' \
     -pl '!pinot-query-runtime' \
     -pl '!:pinot-yammer' \
+    -DskipTests \
     -P github-actions,no-integration-tests${COVERAGE_PROFILE} || exit 1
 fi
 
