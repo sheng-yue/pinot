@@ -50,6 +50,7 @@ else
       -DskipTests -Dcheckstyle.skip -Dspotless.skip -Denforcer.skip -Dlicense.skip -Dmaven.plugin.appassembler.skip=true \
       -am -B -T 16 -ntp \
       -P github-actions \
+      -P tesseracta-build \
       -pl 'pinot-bom' \
       -pl 'pinot-spi' \
       -pl 'pinot-segment-spi' \
@@ -64,8 +65,6 @@ else
       -DskipTests -Dcheckstyle.skip -Dspotless.skip -Denforcer.skip -Dlicense.skip -Dmaven.plugin.appassembler.skip=true \
       -am -B -T 16 -ntp \
       -P github-actions \
-      -pl '!pinot-integration-tests' \
-      -pl '!pinot-perf' \
       -pl '!pinot-distribution' || exit 1
   fi
   if [ "$RUN_TEST_SET" == "3" ]; then
