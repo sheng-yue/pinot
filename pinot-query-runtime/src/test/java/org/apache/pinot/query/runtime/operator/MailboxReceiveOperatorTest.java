@@ -255,7 +255,7 @@ public class MailboxReceiveOperatorTest {
   /// A mailbox whose sender has not finished stays in the service's cache until it expires, and the reader callback
   /// it holds keeps the stream that adapts it reachable. That stream must not point back at the operator, or every
   /// failed query would pin its operator tree and execution context for as long as the mailbox lingers.
-  @Test
+  @Test @io.tesseracta.annotation.TesseractaDoNotTrace
   public void shouldNotStayReachableFromTheMailboxAfterAnError()
       throws InterruptedException {
     ReceivingMailbox mailbox = new ReceivingMailbox(MAILBOX_ID_1);
